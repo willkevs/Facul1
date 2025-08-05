@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conceitos da Computação II</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --dark: #2d3436;
+            --dark-gray: #636e72;
+            --light: #dfe6e9;
+            --accent: #00cec9;
+            --card-bg: #34495e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        .btn-aula {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 15px 25px;
+            margin: 20px 0;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-aula:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+        }
+        
+        .btn-aula i {
+            margin-right: 10px;
+        }
+        
+        .conteudo {
+            display: none;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .conteudo h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .conteudo h3 {
+            color: var(--secondary);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        
+        .conteudo p, .conteudo ul {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .conteudo ul {
+            padding-left: 20px;
+        }
+        
+        .conteudo li {
+            margin-bottom: 8px;
+        }
+        
+        .pergunta {
+            background-color: rgba(108, 92, 231, 0.1);
+            padding: 15px;
+            border-left: 4px solid var(--primary);
+            margin: 20px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .resposta {
+            background-color: rgba(0, 206, 201, 0.1);
+            padding: 15px;
+            margin: 10px 0 25px;
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+        }
+        
+        .resposta strong {
+            color: var(--accent);
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+        }
+        
+        .video-title {
+            text-align: center;
+            margin-top: -15px;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            font-style: italic;
+        }
+        
+        pre {
+            background-color: rgba(45, 52, 54, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            color: var(--light);
+            border-left: 3px solid var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .conteudo {
+                padding: 20px;
+            }
+            
+            .conteudo h2 {
+                font-size: 1.5rem;
+            }
+            
+            .conteudo h3 {
+                font-size: 1.2rem;
+            }
+            
+            .btn-aula {
+                font-size: 1rem;
+                padding: 12px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .conteudo {
+                padding: 15px;
+            }
+        }
+        
+        /* Animação de entrada */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Conceitos da Computação II</h1>
+            <p class="subtitle">Fundamentos de Sistemas Binários e Álgebra Booleana</p>
+        </header>
+        
+        <button class="btn-aula" id="btnAula1">
+            <i class="fas fa-laptop-code"></i> Aula 1: Circuitos Lógicos
+        </button>
+        
+        <div class="conteudo" id="aula1">
+            <h2 class="animate-in">Introdução aos Circuitos Lógicos</h2>
+            
+            <p>Circuitos lógicos são partes dos dispositivos eletrônicos que funcionam com sinais elétricos discretos (geralmente dois níveis: ligado/desligado ou 0/1). Eles são a base da eletrônica digital, usada em computadores, celulares e outros aparelhos modernos.</p>
+            
+            <h3><span class="emoji">🧠</span> Conceitos principais</h3>
+            
+            <h4>1. Analógico vs. Digital</h4>
+            <p><strong>Analógicos:</strong> sinais contínuos (variação suave da tensão).</p>
+            <p><em>Exemplo:</em> amplificador de microfone, regulador de tensão.</p>
+            <p><strong>Digitais:</strong> sinais discretos, com dois níveis principais de tensão (ex: 0 V e 5 V).</p>
+            <p><em>Exemplo:</em> computador entende apenas 0 e 1 (bits).</p>
+            
+            <h4>2. Sistemas binários e álgebra de Boole</h4>
+            <p>O sistema binário usa apenas os números 0 e 1. Foi baseado no trabalho do matemático George Boole e nas leis de De Morgan.</p>
+            <p>Em 1938, Claude Shannon aplicou esses conceitos à engenharia, permitindo criar os primeiros sistemas lógicos para telefonia, base da computação moderna.</p>
+            
+            <h4>3. Representação de números</h4>
+            <ul>
+                <li><strong>Decimal (base 10):</strong> 0 a 9 (uso cotidiano)</li>
+                <li><strong>Binário (base 2):</strong> 0 e 1 (computadores)</li>
+                <li><strong>Hexadecimal (base 16):</strong> 0-9 e A-F</li>
+            </ul>
+            
+            <h4>4. Conversão entre bases</h4>
+            <p><strong>Decimal → Binário:</strong> divisões sucessivas por 2</p>
+            <p><strong>Hexadecimal → Binário:</strong> cada dígito hex = 4 bits</p>
+            
+            <h4>5. Bits, nibbles e bytes</h4>
+            <ul>
+                <li><strong>Bit:</strong> 0 ou 1</li>
+                <li><strong>Nibble:</strong> 4 bits</li>
+                <li><strong>Byte:</strong> 8 bits</li>
+            </ul>
+            
+            <h3><span class="emoji">📌</span> Conclusão</h3>
+            <p>Este capítulo mostra:</p>
+            <ul>
+                <li>Aplicação da matemática binária na eletrônica digital</li>
+                <li>Importância da conversão entre sistemas numéricos</li>
+                <li>Base dos circuitos lógicos em dispositivos digitais</li>
+            </ul>
+            
+            <h3><span class="emoji">❓</span> Perguntas e Respostas</h3>
+            
+            <div class="pergunta">
+                1. O que é um circuito digital?
+            </div>
+            <div class="resposta">
+                <p><strong>Resposta:</strong> É um circuito que opera com apenas dois níveis de tensão: ligado (1) ou desligado (0).</p>
+                <p><span class="emoji">🧠</span> <strong>Explicação:</strong> Ao invés de trabalhar com variações contínuas de tensão (como nos circuitos analógicos), o circuito digital só reconhece duas condições, facilitando o uso de lógica binária.</p>
+            </div>
+            
+            <div class="pergunta">
+                2. Quem foi George Boole e qual sua importância?
+            </div>
+            <div class="resposta">
+                <p><strong>Resposta:</strong> Matemático inglês que criou a álgebra booleana, usada como base para a lógica digital.</p>
+                <p><span class="emoji">🧠</span> <strong>Explicação:</strong> A lógica booleana permite representar expressões com valores verdadeiro (1) ou falso (0), essenciais nos sistemas computacionais.</p>
+            </div>
+            
+            <div class="pergunta">
+                3. Como converter o número decimal 47 para binário?
+            </div>
+            <div class="resposta">
+                <p><strong>Resposta:</strong> Usando divisões sucessivas por 2:</p>
+                <pre>
+47 ÷ 2 = 23 resto 1
+23 ÷ 2 = 11 resto 1
+11 ÷ 2 = 5  resto 1
+5 ÷ 2 = 2   resto 1
+2 ÷ 2 = 1   resto 0
+1 ÷ 2 = 0   resto 1
+Binário = 101111
+                </pre>
+            </div>
+            
+            <div class="pergunta">
+                4. Qual a vantagem de usar hexadecimal?
+            </div>
+            <div class="resposta">
+                <p><strong>Resposta:</strong> Facilita a leitura e escrita de números longos.</p>
+                <p><span class="emoji">🧠</span> <strong>Explicação:</strong> Cada símbolo hexadecimal representa 4 bits binários, reduzindo a quantidade de dígitos.</p>
+            </div>
+            
+            <h3><span class="emoji">🎥</span> Vídeo Explicativo</h3>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/zqqYV3MUO2A" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p class="video-title">Álgebra Booleana e Portas Lógicas - Conceitos Básicos</p>
+        </div>
+        
+        <footer>
+            <p>© 2023 Conceitos da Computação II | Desenvolvido para fins educacionais</p>
+        </footer>
+    </div>
+    
+    <script>
+        document.getElementById('btnAula1').addEventListener('click', function() {
+            const conteudo = document.getElementById('aula1');
+            if (conteudo.style.display === 'block') {
+                conteudo.style.display = 'none';
+                this.innerHTML = '<i class="fas fa-laptop-code"></i> Aula 1: Circuitos Lógicos';
+            } else {
+                conteudo.style.display = 'block';
+                this.innerHTML = '<i class="fas fa-times"></i> Fechar Aula';
+                
+                // Adiciona animação aos elementos
+                const elements = conteudo.querySelectorAll('h2, h3, h4, p, ul, .pergunta, .resposta, .video-container');
+                elements.forEach((el, index) => {
+                    el.classList.add('animate-in');
+                    el.style.animationDelay = `${index * 0.1}s`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
